@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Absensi Sekolah</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <div class="brand">
+        <div class="logo">AS</div>
+        <div>
+            <h3>Absensi Sekolah</h3>
+            <small>Management System</small>
+        </div>
+    </div>
+
+    <div class="menu">
+        <button class="menu-item active" data-page="dashboard">▦ Dashboard</button>
+        <button class="menu-item" data-page="siswa">♙ Data Siswa</button>
+        <button class="menu-item" data-page="absensi">✓ Absensi Harian</button>
+        <button class="menu-item" data-page="rekap">▤ Rekap Absensi</button>
+    </div>
+
+    <div class="sidebar-bottom">
+        <span>© 2026 Absensi Sekolah</span>
+    </div>
+</div>
+
+<main class="main">
+    <header class="topbar">
+        <div>
+            <small>SISTEM INFORMASI SEKOLAH</small>
+            <h2 id="judulHalaman">Dashboard</h2>
+        </div>
+        <div class="tanggal" id="tanggalSekarang"></div>
+    </header>
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="page">
+        <div class="welcome">
+            <h2>Selamat Datang 👋</h2>
+            <p>Selamat datang di sistem informasi absensi sekolah.</p>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <p>Total Siswa</p>
+                <h1 id="totalSiswa">0</h1>
+                <span>Jumlah siswa terdaftar</span>
+            </div>
+            <div class="stat-card">
+                <p>Hadir Hari Ini</p>
+                <h1 id="totalHadir">0</h1>
+                <span class="green">Siswa hadir</span>
+            </div>
+            <div class="stat-card">
+                <p>Izin dan Sakit</p>
+                <h1 id="totalIzinSakit">0</h1>
+                <span class="orange">Tidak hadir dengan keterangan</span>
+            </div>
+            <div class="stat-card">
+                <p>Alpa</p>
+                <h1 id="totalAlpa">0</h1>
+                <span class="red">Tanpa keterangan</span>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h3>Ringkasan Kehadiran Hari Ini</h3>
+            <p class="subjudul">Statistik absensi siswa hari ini.</p>
+            <div class="progress-area">
+                <div class="progress-label">
+                    <span>Persentase Kehadiran</span>
+                    <b id="persenHariIni">0%</b>
+                </div>
+                <div class="progress">
+                    <div id="barHariIni"></div>
+                </div>
+            </div>
+            <button class="btn-primary" onclick="pindahHalaman('absensi')">
+                Isi Absensi Sekarang
+            </button>
+        </div>
+    </section>
+
+    <!-- DATA SISWA -->
+    <section id="siswa" class="page hidden">
+        <div class="panel">
+            <div class="panel-header">
+                <div>
+                    <h3>Data Siswa</h3>
+                    <p class="subjudul">Kelola data siswa sekolah.</p>
+                </div>
+                <button class="btn-primary" onclick="bukaForm()">+ Tambah Siswa</button>
+            </div>
+
+            <div id="formSiswa" class="form-box hidden">
+                <h3 id="judulForm">Tambah Siswa</h3>
+                <input type="hidden" id="editId">
+                <input id="nis" placeholder="Nomor Induk Siswa">
+                <input id="nama" placeholder="Nama Lengkap Siswa">
+                <input id="kelas" placeholder="Kelas (contoh: 7A)">
+                <div class="form-actions">
+                    <button class="btn-primary" onclick="simpanSiswa()">Simpan</button>
+                    <button class="btn-secondary" onclick="tutupForm()">Batal</button>
+                </div>
+            </div>
+
+            <input id="cariSiswa" class="search" placeholder="Cari nama atau NIS siswa..." oninput="tampilkanSiswa()">
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>NIS</th>
+                            <th>Nama Siswa</th>
+                            <th>Kelas</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelSiswa"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABSENSI -->
+    <section id="absensi" class="page hidden">
+        <div class="panel">
+            <h3>Absensi Harian</h3>
+            <p class="subjudul">Pilih tanggal dan isi status kehadiran siswa.</p>
+
+            <div class="filter">
+                <input type="date" id="tanggalAbsensi">
+                <select id="filterKelas" onchange="tampilkanAbsensi()">
+                    <option value="">Semua Kelas</option>
+                </select>
+                <button class="btn-primary" onclick="tampilkanAbsensi()">Muat Siswa</button>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>NIS</th>
+                            <th>Nama Siswa</th>
+                            <th>Kelas</th>
+                            <th>Status Kehadiran</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelAbsensi"></tbody>
+                </table>
+            </div>
+
+            <button class="btn-primary" onclick="simpanAbsensi()">Simpan Absensi</button>
+        </div>
+    </section>
+
+    <!-- REKAP -->
+    <section id="rekap" class="page hidden">
+        <div class="panel">
+            <div class="panel-header">
+                <div>
+                    <h3>Rekap Absensi</h3>
+                    <p class="subjudul">Laporan kehadiran bulanan dan tahunan.</p>
+                </div>
+                <button class="btn-primary" onclick="window.print()">Cetak Laporan</button>
+            </div>
+
+            <div class="filter">
+                <select id="jenisRekap" onchange="ubahJenisRekap()">
+                    <option value="bulan">Rekap Bulanan</option>
+                    <option value="tahun">Rekap Tahunan</option>
+                </select>
+                <input type="month" id="bulanRekap">
+                <input type="number" id="tahunRekap" class="hidden" min="2020" max="2100">
+                <select id="kelasRekap">
+                    <option value="">Semua Kelas</option>
+                </select>
+                <button class="btn-primary" onclick="tampilkanRekap()">Tampilkan</button>
+            </div>
+
+            <div class="report-stats">
+                <div>
+                    <span>Persentase Kehadiran</span>
+                    <h2 id="persenRekap">0%</h2>
+                </div>
+                <div>
+                    <span>Total Catatan Absensi</span>
+                    <h2 id="jumlahCatatan">0</h2>
+                </div>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>NIS</th>
+                            <th>Nama</th>
+                            <th>Kelas</th>
+                            <th>Hadir</th>
+                            <th>Izin</th>
+                            <th>Sakit</th>
+                            <th>Alpa</th>
+                            <th>Persentase</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelRekap"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <footer>Absensi Sekolah © 2026</footer>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
